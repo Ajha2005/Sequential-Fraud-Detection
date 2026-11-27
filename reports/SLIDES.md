@@ -53,17 +53,4 @@ Does Transaction History Help Detect Fraud? A Like-for-Like Evaluation of Sequen
 - `plot4_attention_heatmap.png`: attention is diffuse, no peak on the fraud transaction.
 - `plot7_embedding_tsne.png`: categorical embeddings alone do not separate fraud.
 
-### 10. Limitations
-- `card_id` is an approximation (>= half the cards are single transactions; a 1,414-transaction card likely merges accounts).
-- LSTM/Transformer are **untuned** (15 epochs, default hyperparameters) and see only each card's first 30 transactions -- the negative result is for this setup, not a proof sequence models cannot help.
-- Single run and seed (bootstrap intervals cover test noise only); temporal fraud-rate shift; autoencoder validation loss ~300x training loss, consistent with extreme feature values driving the anomaly scores (clipping not tried).
 
-### 11. Next steps
-- Tune the deep models; clip heavy-tailed features (then re-test the anomaly score); repeat runs over several seeds.
-- Causal aggregates across other entities (`card1`, `addr1`, email domain), not just same-card history.
-- A person confirms or overrides the rule-based draft labels of the 60-row stratified Fault sample (22 benign-looking / 6 suspicious / 32 unclear -- heuristics, not ground truth).
-
-### 12. Team & deliverables checklist
-- Member A: data pipeline, sequence construction, baselines.
-- Member B: LSTM/Transformer, autoencoder, evaluation, visualization.
-- Checklist from `README.md`.
