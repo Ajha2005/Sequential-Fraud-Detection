@@ -70,6 +70,11 @@ body{font-size:16px;line-height:1.65}
 .point-card p{color:#c0ccdb;font-size:13px;margin:0 0 11px}
 .point-foot{letter-spacing:0;color:#91c8f3}
 @media(max-width:600px){.detail-title{font-size:9px}.score-table th{font-size:9px}.score-table td{font-size:12px;padding:10px 7px}.score-table td:not(:first-child){font-size:11px}.point-grid{grid-template-columns:1fr}.point-card{padding:14px}.table-note{font-size:11px}}
+.score-table{table-layout:fixed}
+.score-table th:first-child,.score-table td:first-child{width:56%;text-align:center;white-space:nowrap}
+.score-table th:not(:first-child),.score-table td:not(:first-child){width:22%;text-align:center}
+.detail-title{justify-content:center;text-align:center;gap:22px}
+@media(max-width:600px){.score-table th:first-child,.score-table td:first-child{width:52%;font-size:11px}.score-table th:not(:first-child),.score-table td:not(:first-child){width:24%;font-size:10px}.detail-title{gap:10px;font-size:9px}}
 
 /* Dark blue tabbed research experience */
 :root{--paper:#081426;--white:#0e1e34;--ink:#e8eef8;--muted:#a4b3c7;--rule:#253751;--rust:#6ebdff;--sage:#84d1c0}
