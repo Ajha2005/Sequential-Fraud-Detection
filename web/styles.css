@@ -75,6 +75,16 @@ body{font-size:16px;line-height:1.65}
 .score-table th:not(:first-child),.score-table td:not(:first-child){width:22%;text-align:center}
 .detail-title{justify-content:center;text-align:center;gap:22px}
 @media(max-width:600px){.score-table th:first-child,.score-table td:first-child{width:52%;font-size:11px}.score-table th:not(:first-child),.score-table td:not(:first-child){width:24%;font-size:10px}.detail-title{gap:10px;font-size:9px}}
+.tab-panel[data-panel="overview"] .hero{grid-template-columns:1fr;justify-items:center;gap:30px;padding-top:62px;padding-bottom:48px;min-height:unset;text-align:center}
+.tab-panel[data-panel="overview"] .hero-copy{display:flex;flex-direction:column;align-items:center;width:100%}
+.tab-panel[data-panel="overview"] .kicker{justify-content:center}
+.tab-panel[data-panel="overview"] .hero h1{margin-top:25px;font-size:clamp(68px,8vw,104px);line-height:.94}
+.tab-panel[data-panel="overview"] .dek{max-width:600px;margin-inline:auto}
+.tab-panel[data-panel="overview"] .text-arrow{margin-top:20px}
+.tab-panel[data-panel="overview"] .hero-art{width:min(710px,100%);border-left:0;border-top:1px solid #263a54;padding:18px 24px 0}
+.tab-panel[data-panel="overview"] .sequence-svg{max-height:300px}
+.tab-panel[data-panel="overview"] .art-note{justify-content:center;margin:0 auto}
+@media(max-width:760px){.tab-panel[data-panel="overview"] .hero{padding-top:48px;gap:26px}.tab-panel[data-panel="overview"] .hero h1{font-size:clamp(55px,11vw,78px)}.tab-panel[data-panel="overview"] .hero-art{padding:17px 0 0}.tab-panel[data-panel="overview"] .sequence-svg{max-height:240px}}
 
 /* Dark blue tabbed research experience */
 :root{--paper:#081426;--white:#0e1e34;--ink:#e8eef8;--muted:#a4b3c7;--rule:#253751;--rust:#6ebdff;--sage:#84d1c0}
