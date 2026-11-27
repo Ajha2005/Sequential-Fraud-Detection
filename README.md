@@ -7,8 +7,8 @@
 
 <p align="center">
   <a href="https://sequential-fraud-detection-web.vercel.app/">Live research site</a>
-  · <a href="reports/REPORT.md">Full report</a>
-  · <a href="reports/SLIDES.md">Slide outline</a>
+  · <a href="reports/Sequential_Fault_Fraud_Detection_Project_Report_Final.docx">Final report (Word)</a>
+  · <a href="reports/REPORT.md">Technical report (Markdown)</a>
 </p>
 
 ---
@@ -156,7 +156,7 @@ python scripts/phase6b_blend_thresholds.py
 python scripts/phase7_visualize.py
 ~~~
 
-All scripts read settings from \`configs/config.yaml\`.
+All scripts read settings from `configs/config.yaml`.
 
 ## Project map
 
@@ -174,7 +174,7 @@ reports/                  Report, figures, metrics, and review samples
 web/                      Static research site
 ~~~
 
-The live site is built from \`web/\`. Preview it locally from the repository root:
+The live site is built from `web/`. Preview it locally from the repository root:
 
 ~~~bash
 python -m http.server 8000 --directory web
