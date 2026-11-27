@@ -39,3 +39,34 @@ button,a{font:inherit}a{color:inherit}.masthead{position:fixed;inset:0 0 auto;z-
 @media(max-width:390px){.masthead{padding-inline:12px}.wordmark{font-size:8px}.report-link{font-size:9px}.top-tab{font-size:10px}.section-label{letter-spacing:.35px}.kpi-card small{font-size:8px}.finding-card p{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+/* Let the research read as a sequence of sections instead of compressing each tab. */
+@media(min-width:769px){
+  body{height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+  .screen-stage{height:auto;min-height:calc(100dvh - var(--header) - var(--footer));overflow:visible;padding-bottom:24px}
+  .tab-panel{position:relative;inset:auto;min-height:calc(100dvh - var(--header) - var(--footer));height:auto;overflow:visible;padding-top:30px;padding-bottom:34px}
+  .overview-screen{gap:20px}
+  .overview-main{flex:0 0 auto;min-height:clamp(430px,62vh,660px)}
+  .kpi-card{min-height:96px;padding:17px 18px}
+  .finding-card{min-height:92px;padding:17px 18px}
+  .results-screen{gap:20px}
+  .results-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  .results-side{display:contents}
+  .chart-card{min-height:380px;padding:24px 26px}
+  .score-card{min-height:300px;padding:23px 26px}
+  .score-table th,.score-table td{padding-top:11px;padding-bottom:11px}
+  .table-note{margin-top:12px}
+  .operating-card{padding:22px 26px}
+  .operating-grid{gap:14px}
+  .operating-point{padding:18px 20px}
+  .operating-point strong{font-size:26px}
+  .fault-screen{gap:24px}
+  .fault-layout{min-height:calc(100dvh - 150px)}
+  .site-footer{position:relative}
+}
+@media(max-width:768px){
+  .screen-stage{height:auto;min-height:calc(100dvh - var(--header));overflow:visible}
+  .tab-panel{position:relative;inset:auto;height:auto;min-height:calc(100dvh - var(--header) - 62px);overflow:visible}
+  .results-layout{grid-template-columns:1fr}
+  .results-side{display:grid;grid-template-rows:auto auto}
+}
+
