@@ -1,87 +1,122 @@
 # Sequential Fault and Fraud Detection
 
-A like-for-like study of whether transaction history improves card fraud detection, using the IEEE-CIS Fraud Detection dataset. The project compares sequence models with boosted-tree baselines and explores whether anomalous transactions can be separated into fraud and possible non-malicious faults.
+<p align="center">
+  <strong>Does a transaction make more sense in sequence?</strong><br>
+  A like-for-like study of transaction history, fraud detection, and anomaly review on IEEE-CIS.
+</p>
 
-**Live site:** [sequential-fraud-detection-web.vercel.app](https://sequential-fraud-detection-web.vercel.app/)  
-**Full report:** [reports/REPORT.md](reports/REPORT.md) · **Slide outline:** [reports/SLIDES.md](reports/SLIDES.md) · **Dashboard source:** [web/](web/)
+<p align="center">
+  <a href="https://sequential-fraud-detection-web.vercel.app/">Live research site</a>
+  · <a href="reports/REPORT.md">Full report</a>
+  · <a href="reports/SLIDES.md">Slide outline</a>
+</p>
 
-## Main finding
+---
 
-On the real IEEE-CIS evaluation, the LSTM and Transformer did not outperform the boosted-tree models. Adding card-history features to XGBoost+ did not improve precision–recall AUC. The stronger results came from richer input features, missing-value handling, and model tuning.
+## At a glance
 
-Results below use the same 60,182 test transactions (2,731 fraud, about 4.5%) for each model.
+| Dataset | Test cohort | Fraud prevalence | Models |
+|---|---:|---:|---|
+| IEEE-CIS Fraud Detection | 60,182 transactions | 2,731 fraud · 4.5% | Logistic regression, XGBoost, LSTM, Transformer, blend |
+
+**Finding:** sequence models did not outperform the boosted-tree baselines on this real-data evaluation. Adding card-history features to XGBoost+ did not improve PR–AUC. The gain over the original XGBoost came from richer features, missing-value handling, and tuning.
+
+## Results
+
+All models are evaluated on the same 60,182 test transactions. Higher is better.
 
 | Model | ROC–AUC | PR–AUC |
 |---|---:|---:|
 | Logistic regression | 0.8487 | 0.3975 |
-| XGBoost, original baseline | 0.8837 | 0.5376 |
-| XGBoost+, no history | 0.8930 | **0.5668** |
-| XGBoost+, with history | **0.8956** | 0.5580 |
+| XGBoost · original | 0.8837 | 0.5376 |
+| XGBoost+ · no history | 0.8930 | **0.5668** |
+| XGBoost+ · with history | 0.8956 | 0.5580 |
 | LSTM | 0.8528 | 0.4744 |
 | Transformer | 0.8502 | 0.4711 |
-| Blend (XGBoost+ and LSTM) | 0.8957 | 0.5604 |
+| Blend · XGBoost+ / LSTM | **0.8957** | 0.5604 |
 
-The best ROC–AUC and PR–AUC come from different models. Since fraud is uncommon, PR–AUC is reported alongside ROC–AUC; the random PR–AUC baseline is about 0.045.
+The Blend has the highest ROC–AUC; XGBoost+ without history has the highest PR–AUC. The top ROC–AUC scores differ by 0.0001. The random PR–AUC baseline is approximately 0.045.
 
-**Interpretation limits:** card identity is reconstructed from transaction fields because IEEE-CIS has no user ID. At least half of derived cards contain one transaction. The deep models were not fully tuned, and results come from a single run. The project’s “fault” category has no ground-truth labels in the real data, so it is exploratory.
+![Model benchmark comparison](reports/figures/plot5_benchmark_comparison.png)
 
-## Fault versus fraud
+<details>
+<summary><strong>What the operating points mean</strong></summary>
 
-A fraud classifier estimates malicious activity; an anomaly detector identifies unusual feature patterns. Their combination can flag transactions for review, but the real dataset cannot confirm that an anomaly is a benign fault. In the held-out validation and test rows, 11,687 transactions fell in the anomaly / low-fraud-score quadrant. Of those, 96.5% had at least one feature more than five standard deviations from the mean. This is evidence of extreme features, not proof of benign intent.
+Thresholds were chosen on validation data and then applied unchanged to test data.
 
-See the [report’s fault analysis](reports/REPORT.md) for the quadrant results, sampling method, and limitations.
+| XGBoost+ operating point | Precision | Recall | F1 | Reading |
+|---|---:|---:|---:|---|
+| F1-optimal | 0.575 | 0.502 | 0.536 | Catches about half of fraud |
+| ~70% recall target | 0.284 | 0.695 | 0.403 | Higher recall, lower precision |
 
-## How the pipeline works
+</details>
 
-~~~text
-Kaggle CSVs or synthetic fallback
-            ↓
-merge and standardize transactions
-            ↓
-causal feature engineering and card-level sequences
-            ↓
-tabular baselines + LSTM + Transformer + anomaly model
-            ↓
-common-row evaluation, threshold analysis, and plots
+## How the system is organized
+
+~~~mermaid
+flowchart LR
+    A["IEEE-CIS CSVs"] --> C["Merge and standardize"]
+    B["Synthetic fallback"] --> C
+    C --> D["Causal feature engineering"]
+    D --> E["Card-level sequences"]
+    D --> F["Flat transaction features"]
+    E --> G["LSTM"]
+    E --> H["Transformer"]
+    F --> I["Logistic regression"]
+    F --> J["XGBoost / XGBoost+"]
+    C --> K["Autoencoder anomaly score"]
+    G --> L["Common-row evaluation"]
+    H --> L
+    I --> L
+    J --> L
+    K --> M["Fault/fraud review"]
+    L --> N["Metrics, thresholds, plots"]
+    M --> N
 ~~~
 
-The pipeline is organized into phases under `scripts/`:
+### Evaluation design
 
-- Data retrieval, merging, and exploratory analysis
-- Feature engineering and sequence construction
-- Logistic regression and XGBoost baselines
-- XGBoost+ history ablation and sequence-model training
-- Fault/fraud analysis and common-row evaluation
-- Visualizations and reports
-
-Core code lives in `src/sfraud/`; configuration is centralized in `configs/config.yaml`. Read [reports/REPORT.md](reports/REPORT.md) for the detailed methodology, version history, metrics, and caveats.
-
-## Repository layout
-
-~~~text
-configs/config.yaml       Shared paths and model settings
-src/sfraud/data/          Data retrieval, merging, synthetic data, sequences
-src/sfraud/features/      Causal transaction and history features
-src/sfraud/models/        Baseline, LSTM, Transformer, and autoencoder models
-src/sfraud/training/      Training loops and model entry points
-src/sfraud/evaluation/    Metrics, comparisons, thresholds, and fault analysis
-src/sfraud/visualization/ Plots and visual style
-scripts/                  Phase-by-phase CLI and full pipeline runner
-tests/                    Unit tests
-reports/                  Report, metrics, figures, and review samples
-web/                      Static research site and benchmark dashboard
+~~~mermaid
+flowchart LR
+    A["Transactions grouped by derived card"] --> B["Order cards by first transaction time"]
+    B --> C["Train · 70%"]
+    B --> D["Validation · 15%"]
+    B --> E["Test · 15%"]
+    D --> F["Choose models, blend, and thresholds"]
+    C --> G["Fit models"]
+    G --> H["Score common test rows"]
+    F --> H
+    H --> I["ROC–AUC · PR–AUC · operating points"]
 ~~~
 
-## Setup
+Cards stay within one split; the training set broadly precedes validation and test in time. Threshold selection uses validation data, not test data.
 
-Python 3.10+ is recommended. Create an environment and install the project:
+## Reading the findings
+
+- **History:** XGBoost+ without history reaches PR–AUC 0.5668; with history it reaches 0.5580.
+- **Features:** XGBoost+ without history improves on the original XGBoost by 0.0292 PR–AUC in the same-row comparison shown above. This result reflects richer features and tuning, not card history.
+- **Sequence models:** LSTM and Transformer scores are below the boosted-tree results in this evaluation.
+- **Fault vs fraud:** 11,687 held-out rows fall in the anomaly / low-fraud-score quadrant. Of these, 96.5% have a feature more than five standard deviations from the mean. This indicates extreme feature values; it does not establish that a row is a benign fault.
+
+## Important limits
+
+- IEEE-CIS has no explicit user identifier. The project reconstructs approximate cards from transaction fields; at least half of the 161,453 derived cards contain one transaction.
+- The LSTM and Transformer were not fully tuned, and results come from a single run.
+- The real dataset has no ground-truth “fault” label. Fault/fraud separation is exploratory and needs verified labels.
+- Synthetic data supports development and testing only; its metrics are not evidence about real fraud detection.
+
+See the [full report](reports/REPORT.md) for the version history, methodology, complete threshold table, bootstrap intervals, and fault-quadrant review.
+
+## Run it locally
+
+### 1. Set up the environment
 
 ~~~bash
 python3 -m venv .venv
 # macOS / Linux
 source .venv/bin/activate
 # Windows PowerShell
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt
 pip install -e .
@@ -94,15 +129,19 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -v
 ~~~
 
-## Run the pipeline
+### 2. Provide data
 
-Run the complete workflow:
+The real dataset is available from the [Kaggle IEEE-CIS competition](https://www.kaggle.com/c/ieee-fraud-detection). Accept its rules, configure Kaggle credentials locally, then run the data step. Source CSVs are not stored in this repository.
+
+When the CSVs are absent, the pipeline can use the synthetic fallback.
+
+### 3. Run the pipeline
 
 ~~~bash
 bash scripts/run_pipeline.sh
 ~~~
 
-Or run phases individually:
+Or run the phases individually:
 
 ~~~bash
 python scripts/phase0_get_data.py
@@ -117,36 +156,28 @@ python scripts/phase6b_blend_thresholds.py
 python scripts/phase7_visualize.py
 ~~~
 
-Every phase reads `configs/config.yaml`. When real Kaggle files are not present, the pipeline can use the synthetic generator for development and tests. Synthetic metrics are not evidence about real-world fraud performance.
+All scripts read settings from \`configs/config.yaml\`.
 
-### Real IEEE-CIS data
+## Project map
 
-The dataset is hosted by the [Kaggle IEEE-CIS Fraud Detection competition](https://www.kaggle.com/c/ieee-fraud-detection). To download it:
+~~~text
+configs/config.yaml       Shared paths, data split, and model settings
+src/sfraud/data/          Download, merge, EDA, synthetic data, sequences
+src/sfraud/features/      Causal transaction and history features
+src/sfraud/models/        Baseline, LSTM, Transformer, autoencoder
+src/sfraud/training/      Training engine and model entry points
+src/sfraud/evaluation/    Metrics, comparisons, thresholds, fault analysis
+src/sfraud/visualization/ Plots and shared styles
+scripts/                  Phase-by-phase CLI and full pipeline runner
+tests/                    Unit tests
+reports/                  Report, figures, metrics, and review samples
+web/                      Static research site
+~~~
 
-1. Accept the competition rules on Kaggle.
-2. Configure Kaggle API credentials locally.
-3. Run `python scripts/phase0_get_data.py`.
-
-The source CSVs are not included in this repository.
-
-## Dashboard
-
-The static site in `web/` presents the cohort, model comparisons, operating points, and fault/fraud caveats. It is deployed on Vercel and updates from the repository’s `main` branch.
-
-To preview it locally from the repository root:
+The live site is built from \`web/\`. Preview it locally from the repository root:
 
 ~~~bash
 python -m http.server 8000 --directory web
 ~~~
 
-Open [http://localhost:8000](http://localhost:8000).
-
-## Reproducibility and evaluation
-
-- The real-data results are from code version v5 (commit `0b13e61`) and the IEEE-CIS dataset.
-- Cards, rather than individual rows, are split into chronological train, validation, and test groups.
-- Thresholds are selected on validation data and evaluated unchanged on test data.
-- Sequence models process each card’s first 30 transactions.
-- The blend and threshold analysis evaluates models on common test rows.
-
-See [reports/REPORT.md](reports/REPORT.md) for the complete operating-point table, bootstrap intervals, model details, and limitations.
+Then open [localhost:8000](http://localhost:8000).
