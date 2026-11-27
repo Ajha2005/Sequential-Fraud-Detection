@@ -44,7 +44,7 @@
       <section class="evidence-strip" aria-label="Evaluation cohort">
         <div><span class="strip-label">TEST COHORT</span><strong>60,182</strong><span class="strip-detail">transactions · same rows for every model</span></div>
         <div><span class="strip-label">FRAUD RATE</span><strong>4.5<span>%</span></strong><span class="strip-detail">2,731 confirmed fraud transactions</span></div>
-        <div><span class="strip-label">BEST ROC–AUC</span><strong>0.896</strong><span class="strip-detail">XGBoost+ with history features</span></div>
+        <div><span class="strip-label">TOP ROC–AUC</span><strong>0.8957</strong><span class="strip-detail">Blend · 0.0001 above XGBoost+</span></div>
         <div class="strip-aside">A card-based split, ordered in time.<br /><span>Train → validation → test</span></div>
       </section>
 
@@ -66,8 +66,8 @@
           <div class="filter-row" role="group" aria-label="Filter models"><button class="filter-button active" data-filter="all">All models</button><button class="filter-button" data-filter="tree">Boosted trees</button><button class="filter-button" data-filter="sequence">Sequence</button></div>
           <div class="model-bars" id="barChart" aria-label="Test set precision-recall AUC by model"></div>
           <div class="score-table-wrap"><div class="detail-title"><span>FULL BENCHMARK</span><span>ROC–AUC + PR–AUC</span></div><table class="score-table"><thead><tr><th>MODEL</th><th>ROC–AUC</th><th>PR–AUC</th></tr></thead><tbody>
-            <tr><td>Logistic regression</td><td>0.8487</td><td>0.3975</td></tr><tr><td>XGBoost · original</td><td>0.8837</td><td>0.5376</td></tr><tr><td>XGBoost+ · no history</td><td>0.8930</td><td><strong>0.5668</strong></td></tr><tr><td>XGBoost+ · with history</td><td><strong>0.8956</strong></td><td>0.5580</td></tr><tr><td>LSTM</td><td>0.8528</td><td>0.4744</td></tr><tr><td>Transformer</td><td>0.8502</td><td>0.4711</td></tr><tr><td>Blend · XGBoost+ / LSTM</td><td>0.8957</td><td>0.5604</td></tr>
-          </tbody></table><p class="table-note">Same 60,182 test transactions. The highest ROC–AUC and PR–AUC belong to different models.</p></div>
+            <tr><td>Logistic regression</td><td>0.8487</td><td>0.3975</td></tr><tr><td>XGBoost · original</td><td>0.8837</td><td>0.5376</td></tr><tr><td>XGBoost+ · no history</td><td>0.8930</td><td><strong>0.5668</strong></td></tr><tr><td>XGBoost+ · with history</td><td>0.8956</td><td>0.5580</td></tr><tr><td>LSTM</td><td>0.8528</td><td>0.4744</td></tr><tr><td>Transformer</td><td>0.8502</td><td>0.4711</td></tr><tr><td>Blend · XGBoost+ / LSTM</td><td><strong>0.8957</strong></td><td>0.5604</td></tr>
+          </tbody></table><p class="table-note">Same 60,182 test transactions. The Blend leads ROC–AUC (0.8957); XGBoost+ without history leads PR–AUC (0.5668). The top ROC–AUC scores differ by only 0.0001.</p></div>
           <div class="operating-points"><div class="detail-title"><span>OPERATING POINTS</span><span>XGBOOST+ · VALIDATION-CHOSEN THRESHOLDS</span></div><div class="point-grid"><article class="point-card"><span class="point-label">F1-OPTIMAL</span><strong>0.536 <small>F1</small></strong><p>0.575 precision · 0.502 recall</p><span class="point-foot">about half of fraud caught</span></article><article class="point-card"><span class="point-label">~70% RECALL</span><strong>0.403 <small>F1</small></strong><p>0.284 precision · 0.695 recall</p><span class="point-foot">higher recall, lower precision</span></article></div><p class="table-note">Thresholds are selected on validation and applied unchanged to test. At a fixed 0.5, the LSTM reaches 0.88 precision but only 0.21 recall.</p></div>
           <div class="results-foot"><span>TEST SET · REAL IEEE-CIS DATA</span><a href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Methods, confidence intervals & limitations <span>↗</span></a></div>
         </div>
