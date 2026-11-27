@@ -2,7 +2,7 @@
 
 A like-for-like study of whether transaction history improves card fraud detection, using the IEEE-CIS Fraud Detection dataset. The project compares sequence models with boosted-tree baselines and explores whether anomalous transactions can be separated into fraud and possible non-malicious faults.
 
-**Live research site:** [sequential-fraud-detection-web.vercel.app](https://sequential-fraud-detection-web.vercel.app/)  
+**Live site:** [sequential-fraud-detection-web.vercel.app](https://sequential-fraud-detection-web.vercel.app/)  
 **Full report:** [reports/REPORT.md](reports/REPORT.md) · **Slide outline:** [reports/SLIDES.md](reports/SLIDES.md) · **Dashboard source:** [web/](web/)
 
 ## Main finding
