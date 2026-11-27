@@ -1,89 +1,101 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f3f0e8" />
-    <meta name="description" content="An evidence-led study of transaction history and fraud detection." />
-    <title>The history test — Sequential fraud detection</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="masthead">
-      <a class="wordmark" href="#top" aria-label="Sequential fraud detection home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>SEQUENTIAL<br />FRAUD DETECTION</span></a>
-      <nav class="top-nav" role="tablist" aria-label="Research sections"><button class="top-tab active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview</button><button class="top-tab" id="tab-results" role="tab" aria-selected="false" aria-controls="panel-results" data-tab="results">Model results</button><button class="top-tab" id="tab-faults" role="tab" aria-selected="false" aria-controls="panel-faults" data-tab="faults">Fault vs fraud</button></nav>
-      <a class="report-link" href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Full research report <span aria-hidden="true">↗</span></a>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08121f" />
+  <meta name="description" content="A like-for-like study of transaction history and fraud detection on IEEE-CIS." />
+  <title>Sequential Fraud Detection · IEEE-CIS results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#overview" aria-label="Sequential Fraud Detection overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>SEQUENTIAL<br />FRAUD DETECTION</span></a>
+    <nav class="top-nav" role="tablist" aria-label="Research sections">
+      <button class="top-tab active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview</button>
+      <button class="top-tab" id="tab-results" role="tab" aria-selected="false" aria-controls="panel-results" data-tab="results">Model results</button>
+      <button class="top-tab" id="tab-fault" role="tab" aria-selected="false" aria-controls="panel-fault" data-tab="fault">Fault vs fraud</button>
+    </nav>
+    <a class="report-link" href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Full research report <span>↗</span></a>
+  </header>
 
-    <main id="top">
-      <div class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
-      <section class="hero section-shell">
+  <main class="screen-stage">
+    <section class="tab-panel overview-screen active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
+      <div class="overview-main">
         <div class="hero-copy">
-          <p class="kicker"><span>IEEE-CIS</span><span class="kicker-dot">·</span><span>REAL DATA</span><span class="kicker-dot">·</span><span>60,182 TEST TRANSACTIONS</span></p>
+          <p class="section-label"><span>01 / THE QUESTION</span><span>IEEE-CIS · REAL DATA</span></p>
+          <p class="eyebrow">60,182 TEST TRANSACTIONS</p>
           <h1>Does a transaction<br />make more sense<br /><em>in sequence?</em></h1>
           <p class="dek">We compared models that read a card’s history with models that see each transaction on its own. The result is less tidy than the premise.</p>
-          <a class="text-arrow" href="#findings">Read what we found <span aria-hidden="true">↓</span></a>
+          <button class="text-arrow" data-go="results">Explore the results <span>→</span></button>
         </div>
-        <div class="hero-art" aria-label="Transaction sequence diagram: a card’s past purchases leading to a fraud decision">
-          <div class="art-caption"><span>01 / THE QUESTION</span><span>HISTORY → DECISION</span></div>
-          <svg class="sequence-svg" viewBox="0 0 590 320" role="img" aria-labelledby="svg-title svg-desc">
-            <title id="svg-title">One transaction, in context</title><desc id="svg-desc">A card's earlier transactions lead to a current transaction. Past behavior is context, not proof.</desc>
-            <path class="path-faint" d="M44 211 C118 211 122 106 196 106 S279 230 352 230 S430 143 506 143" />
-            <path class="path-main" d="M44 211 C118 211 122 106 196 106 S279 230 352 230 S430 143 506 143" />
-            <circle class="node node-past" cx="44" cy="211" r="8"/><circle class="node node-past" cx="196" cy="106" r="8"/><circle class="node node-past" cx="352" cy="230" r="8"/><circle class="node node-now" cx="506" cy="143" r="11"/>
-            <text x="44" y="251" text-anchor="middle">PURCHASE</text><text x="196" y="72" text-anchor="middle">PURCHASE</text><text x="352" y="269" text-anchor="middle">PURCHASE</text><text class="now-label" x="506" y="112" text-anchor="middle">CURRENT</text>
-            <text class="axis-label" x="44" y="302">PAST</text><text class="axis-label" x="506" y="302" text-anchor="end">NOW</text>
+        <div class="hero-art">
+          <div class="art-heading"><span>ONE CARD · FOUR MOMENTS</span><span>HISTORY → DECISION</span></div>
+          <svg class="sequence-svg" viewBox="0 0 590 270" role="img" aria-labelledby="svg-title svg-desc">
+            <title id="svg-title">Transaction history leading to a current decision</title><desc id="svg-desc">Past transactions provide context for a current transaction but do not establish intent.</desc>
+            <path class="path-halo" d="M42 174 C116 174 124 72 198 72 S278 195 352 195 S430 111 510 111" />
+            <path class="path-flow" d="M42 174 C116 174 124 72 198 72 S278 195 352 195 S430 111 510 111" />
+            <circle class="node past" cx="42" cy="174" r="8"/><circle class="node past" cx="198" cy="72" r="8"/><circle class="node past" cx="352" cy="195" r="8"/><circle class="node current" cx="510" cy="111" r="11"/>
+            <text x="42" y="215" text-anchor="middle">PURCHASE</text><text x="198" y="39" text-anchor="middle">PURCHASE</text><text x="352" y="232" text-anchor="middle">PURCHASE</text><text class="current-label" x="510" y="78" text-anchor="middle">CURRENT</text>
+            <text class="axis-label" x="42" y="259">PAST</text><text class="axis-label" x="510" y="259" text-anchor="end">NOW</text>
           </svg>
-          <div class="art-note"><span class="note-line"></span><p>History can add context.<br /><strong>It cannot establish intent.</strong></p></div>
+          <p class="art-caption">History can add context. <strong>It cannot establish intent.</strong></p>
         </div>
-      </section>
-
-      <section class="evidence-strip" aria-label="Evaluation cohort">
-        <div><span class="strip-label">TEST COHORT</span><strong>60,182</strong><span class="strip-detail">transactions · same rows for every model</span></div>
-        <div><span class="strip-label">FRAUD RATE</span><strong>4.5<span>%</span></strong><span class="strip-detail">2,731 confirmed fraud transactions</span></div>
-        <div><span class="strip-label">TOP ROC–AUC</span><strong>0.8957</strong><span class="strip-detail">Blend · 0.0001 above XGBoost+</span></div>
-        <div class="strip-aside">A card-based split, ordered in time.<br /><span>Train → validation → test</span></div>
-      </section>
-
-      <section class="findings section-shell" id="findings">
-        <div class="section-intro"><p class="section-index">01 — WHAT THE DATA SAYS</p><h2>Three findings.<br /><em>No easy win.</em></h2><p class="intro-copy">On this real-data run, the sequence models did not beat boosted trees. And the history features barely moved the best tree model at all.</p></div>
-        <div class="finding-list">
-          <article class="finding"><span class="finding-no">01</span><div><h3>More history, lower PR–AUC.</h3><p>XGBoost+ without history scored <strong>0.567</strong>. Adding card-history features brought it to <strong>0.558</strong>.</p></div><span class="finding-delta">−0.009</span></article>
-          <article class="finding"><span class="finding-no">02</span><div><h3>Richer features did help.</h3><p>XGBoost+ improved on the original XGBoost by <strong>+0.020 PR–AUC</strong>. The gain came from features and tuning, not history.</p></div><span class="finding-delta positive">+0.020</span></article>
-          <article class="finding"><span class="finding-no">03</span><div><h3>An outlier is not a verdict.</h3><p>The “fault” quadrant is a useful question for review—not a ground-truth label in this dataset.</p></div><a class="finding-arrow" href="#faults" aria-label="Read about fault versus fraud">↘</a></article>
-        </div>
-      </section>
-
       </div>
-      <div class="tab-panel" id="panel-results" role="tabpanel" aria-labelledby="tab-results" data-panel="results" hidden>
-      <section class="results-band" id="results">
-        <div class="section-shell results-inner">
-          <div class="results-head"><div><p class="section-index">02 — MODEL COMPARISON</p><h2>Same rows.<br /><em>Different signals.</em></h2></div><p class="results-context">Precision–recall AUC helps reveal how models behave when fraud is uncommon. Random baseline: <strong>0.045</strong>.</p></div>
-          <div class="chart-heading"><span>MODEL</span><span>PR–AUC · TEST SET</span><span>VALUE</span></div>
+      <div class="kpi-row">
+        <article class="kpi-card"><span class="kpi-label">TEST COHORT</span><strong data-count="60182" data-format="integer">60,182</strong><small>same rows for every model</small></article>
+        <article class="kpi-card"><span class="kpi-label">FRAUD RATE</span><strong data-count="4.5" data-format="percent">4.5%</strong><small>2,731 confirmed fraud</small></article>
+        <article class="kpi-card"><span class="kpi-label">TOP ROC–AUC</span><strong data-count="0.8957" data-format="decimal">0.8957</strong><small>Blend · 0.0001 above XGBoost+</small></article>
+        <article class="kpi-card split-card"><span class="kpi-label">TIME-ORDERED SPLIT</span><strong>Card based</strong><small>Train → validation → test</small></article>
+      </div>
+      <div class="findings-row">
+        <article class="finding-card"><span class="finding-index">01</span><div><h2>More history, lower PR–AUC</h2><p>0.567 → 0.558 <b class="negative">−0.009</b></p></div></article>
+        <article class="finding-card"><span class="finding-index">02</span><div><h2>Richer features helped</h2><p>+0.020 PR–AUC over original XGBoost; from features and tuning, not history.</p></div></article>
+        <article class="finding-card"><span class="finding-index">03</span><div><h2>An outlier is not a verdict</h2><p>“Fault” is a review question, not a ground-truth label.</p></div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel results-screen" id="panel-results" role="tabpanel" aria-labelledby="tab-results" data-panel="results" hidden>
+      <div class="section-label"><span>02 / MODEL RESULTS</span><span>COMMON TEST COHORT · 60,182 TRANSACTIONS</span></div>
+      <div class="results-layout">
+        <article class="surface chart-card">
+          <div class="panel-heading"><div><h1>Same rows.<br /><em>Different signals.</em></h1><p>Precision–recall AUC · random baseline 0.045</p></div><div class="legend"><span><i class="legend-tree"></i>Boosted tree</span><span><i class="legend-seq"></i>Sequence</span><span><i class="legend-base"></i>Baseline</span></div></div>
           <div class="filter-row" role="group" aria-label="Filter models"><button class="filter-button active" data-filter="all">All models</button><button class="filter-button" data-filter="tree">Boosted trees</button><button class="filter-button" data-filter="sequence">Sequence</button></div>
           <div class="model-bars" id="barChart" aria-label="Test set precision-recall AUC by model"></div>
-          <div class="score-table-wrap"><div class="detail-title"><span>FULL BENCHMARK</span><span>ROC–AUC + PR–AUC</span></div><table class="score-table"><thead><tr><th>MODEL</th><th>ROC–AUC</th><th>PR–AUC</th></tr></thead><tbody>
-            <tr><td>Logistic regression</td><td>0.8487</td><td>0.3975</td></tr><tr><td>XGBoost · original</td><td>0.8837</td><td>0.5376</td></tr><tr><td>XGBoost+ · no history</td><td>0.8930</td><td><strong>0.5668</strong></td></tr><tr><td>XGBoost+ · with history</td><td>0.8956</td><td>0.5580</td></tr><tr><td>LSTM</td><td>0.8528</td><td>0.4744</td></tr><tr><td>Transformer</td><td>0.8502</td><td>0.4711</td></tr><tr><td>Blend · XGBoost+ / LSTM</td><td><strong>0.8957</strong></td><td>0.5604</td></tr>
-          </tbody></table><p class="table-note">Same 60,182 test transactions. The Blend leads ROC–AUC (0.8957); XGBoost+ without history leads PR–AUC (0.5668). The top ROC–AUC scores differ by only 0.0001.</p></div>
-          <div class="operating-points"><div class="detail-title"><span>OPERATING POINTS</span><span>XGBOOST+ · VALIDATION-CHOSEN THRESHOLDS</span></div><div class="point-grid"><article class="point-card"><span class="point-label">F1-OPTIMAL</span><strong>0.536 <small>F1</small></strong><p>0.575 precision · 0.502 recall</p><span class="point-foot">about half of fraud caught</span></article><article class="point-card"><span class="point-label">~70% RECALL</span><strong>0.403 <small>F1</small></strong><p>0.284 precision · 0.695 recall</p><span class="point-foot">higher recall, lower precision</span></article></div><p class="table-note">Thresholds are selected on validation and applied unchanged to test. At a fixed 0.5, the LSTM reaches 0.88 precision but only 0.21 recall.</p></div>
-          <div class="results-foot"><span>TEST SET · REAL IEEE-CIS DATA</span><a href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Methods, confidence intervals & limitations <span>↗</span></a></div>
+          <p class="chart-note">Highest PR–AUC: XGBoost+ without history. The Blend has the highest ROC–AUC, by 0.0001.</p>
+        </article>
+        <div class="results-side">
+          <article class="surface score-card">
+            <div class="panel-heading compact-heading"><div><h2>Full benchmark</h2><p>Higher is better</p></div><span class="cohort-chip">IEEE-CIS</span></div>
+            <table class="score-table"><thead><tr><th>MODEL</th><th>ROC–AUC</th><th>PR–AUC</th></tr></thead><tbody>
+              <tr><td>Logistic regression</td><td>0.8487</td><td>0.3975</td></tr><tr><td>XGBoost · original</td><td>0.8837</td><td>0.5376</td></tr><tr><td>XGBoost+ · no history</td><td>0.8930</td><td><strong>0.5668</strong></td></tr><tr><td>XGBoost+ · history</td><td>0.8956</td><td>0.5580</td></tr><tr><td>LSTM</td><td>0.8528</td><td>0.4744</td></tr><tr><td>Transformer</td><td>0.8502</td><td>0.4711</td></tr><tr><td>Blend · XGBoost+ / LSTM</td><td><strong>0.8957</strong></td><td>0.5604</td></tr>
+            </tbody></table>
+            <p class="table-note">The top ROC–AUC scores differ by only 0.0001.</p>
+          </article>
+          <article class="surface operating-card">
+            <div class="panel-heading compact-heading"><div><h2>Threshold trade-offs</h2><p>XGBoost+ · chosen on validation</p></div></div>
+            <div class="operating-grid"><div class="operating-point"><span>F1-OPTIMAL</span><strong>0.536 <small>F1</small></strong><p>0.575 precision<br />0.502 recall</p><small class="point-note">About half of fraud caught</small></div><div class="operating-point"><span>~70% RECALL</span><strong>0.403 <small>F1</small></strong><p>0.284 precision<br />0.695 recall</p><small class="point-note">Higher recall, lower precision</small></div></div>
+          </article>
         </div>
-      </section>
-
       </div>
-      <div class="tab-panel" id="panel-faults" role="tabpanel" aria-labelledby="tab-faults" data-panel="faults" hidden>
-      <section class="fault-section section-shell" id="faults">
-        <div class="fault-heading"><p class="section-index">03 — A NECESSARY CAVEAT</p><h2>Fault is a question<br />of <em>intent.</em></h2></div>
-        <div class="fault-copy"><p class="fault-lead">Fraud is malicious. A fault might be a technical error, a mistyped detail, or a legitimate but unusual purchase. IEEE-CIS tells us which transactions are fraud; it does not label faults.</p><div class="fault-facts"><div><strong>11,687</strong><span>rows in the anomaly / low-fraud-score quadrant</span></div><div><strong>96.5%</strong><span>have a feature more than 5 standard deviations from the mean</span></div></div><p class="fault-note">A 60-row sample found extreme anonymised features more often than unusual behavior for the same card. Those patterns still do not establish benign intent. “Fault” remains exploratory until a person confirms or corrects the draft labels.</p><a class="text-arrow" href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Read the fault analysis <span>↗</span></a></div>
-      </section>
-      </div>
-    </main>
+    </section>
 
-    <footer class="footer"><div class="section-shell footer-inner"><span>SEQUENTIAL FRAUD DETECTION</span><span>IEEE-CIS · REAL DATA · CODE V5</span><a href="https://github.com/Ajha2005/Sequential-Fraud-Detection" target="_blank" rel="noreferrer">View project on GitHub ↗</a></div></footer>
-    <script src="app.js"></script>
-  </body>
+    <section class="tab-panel fault-screen" id="panel-fault" role="tabpanel" aria-labelledby="tab-fault" data-panel="fault" hidden>
+      <div class="section-label"><span>03 / FAULT VS FRAUD</span><span>ANOMALY ≠ INTENT</span></div>
+      <div class="fault-layout">
+        <div class="fault-intro"><p class="eyebrow">A NECESSARY CAVEAT</p><h1>Fault is a question<br />of <em>intent.</em></h1><p>Fraud is malicious. A fault might be a technical error, a mistyped detail, or a legitimate but unusual purchase. IEEE-CIS does not label faults.</p><a class="text-arrow" href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Read the fault analysis <span>↗</span></a></div>
+        <div class="fault-detail"><article class="surface fault-stat"><span>FAULT QUADRANT</span><strong>11,687</strong><p>anomaly / low-fraud-score transactions in held-out validation and test</p></article><article class="surface fault-stat"><span>EXTREME FEATURES</span><strong>96.5%</strong><p>have a feature more than 5 standard deviations from the mean</p></article><article class="surface fault-stat wide"><span>MANUAL REVIEW SAMPLE</span><strong>60</strong><p>Stratified sample reviewed with draft heuristics; labels are not ground truth. Extreme anonymised values were more common than behavior unusual for the same card.</p></article><div class="uncertainty-note"><span>!</span><p>The dataset can identify fraud, but cannot tell us whether other anomalies are benign faults. That distinction needs verified labels.</p></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>SEQUENTIAL FRAUD DETECTION</span><span>IEEE-CIS · REAL DATA · CODE V5</span><a href="https://github.com/Ajha2005/Sequential-Fraud-Detection" target="_blank" rel="noreferrer">View project on GitHub ↗</a></footer>
+  <nav class="mobile-tabs" role="tablist" aria-label="Research sections">
+    <button class="top-tab active" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview</button><button class="top-tab" role="tab" aria-selected="false" aria-controls="panel-results" data-tab="results">Results</button><button class="top-tab" role="tab" aria-selected="false" aria-controls="panel-fault" data-tab="fault">Fault / fraud</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
 </html>
 
