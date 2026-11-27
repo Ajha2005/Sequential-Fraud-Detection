@@ -8,6 +8,7 @@ Dataset: [IEEE-CIS Fraud Detection](https://www.kaggle.com/c/ieee-fraud-detectio
 
 **Full write-up with results, figures, and honest limitations: [reports/REPORT.md](reports/REPORT.md).**
 **Slide deck outline: [reports/SLIDES.md](reports/SLIDES.md).**
+**Interactive dashboard: [web/](web/README.md)** -- a responsive view of the real-data benchmark and fault/fraud analysis.
 
 > **Results status.** The numbers in this README and in [reports/REPORT.md](reports/REPORT.md) come from a run on the **real IEEE-CIS data** (590,540 transactions), done in a Kaggle notebook with code version **v5** (commit `0b13e61`). The figures, metrics and samples under `reports/` and `reports/SLIDES.md` are from that same run. A synthetic stand-in generator (`synthetic.py`) remains for tests and as a fallback when no real CSVs are present; model checkpoints are gitignored.
 
