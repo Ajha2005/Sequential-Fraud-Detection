@@ -22,6 +22,31 @@ function renderChart(filter = "all") {
 
 renderChart();
 
+function activateTab(name) {
+  document.querySelectorAll(".top-tab").forEach((tab) => {
+    const selected = tab.dataset.tab === name;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
+  document.querySelectorAll(".tab-panel").forEach((panel) => {
+    const selected = panel.dataset.panel === name;
+    panel.hidden = !selected;
+    panel.classList.toggle("active", selected);
+  });
+}
+
+document.querySelectorAll(".top-tab").forEach((tab, index, tabs) => {
+  tab.addEventListener("click", () => activateTab(tab.dataset.tab));
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    tabs[(index + direction + tabs.length) % tabs.length].focus();
+    tabs[(index + direction + tabs.length) % tabs.length].click();
+  });
+});
+
 document.querySelectorAll(".filter-button").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter-button").forEach((item) => item.classList.remove("active"));
