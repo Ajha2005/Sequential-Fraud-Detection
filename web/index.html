@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f5f0" />
+    <meta name="description" content="An evidence-led dashboard for sequential fraud detection research." />
+    <title>Signal — Sequential fraud research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Signal home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h5l3.2-9 5.2 15 3.6-10H28" /></svg></span>
+          <span class="brand-name">signal<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">RESEARCH WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview<span class="nav-current"></span></button>
+          <button class="nav-link" data-view="models"><span class="nav-icon">⌁</span>Model results</button>
+          <button class="nav-link" data-view="fault"><span class="nav-icon">◉</span>Fault vs fraud<span class="nav-count">01</span></button>
+        </nav>
+        <div class="sidebar-rule"></div>
+        <div class="workspace-label">PROJECT</div>
+        <a class="project-link" href="https://github.com/Ajha2005/Sequential-Fraud-Detection" target="_blank" rel="noreferrer"><span class="project-dot"></span><span>Sequential detection</span><span class="external">↗</span></a>
+        <div class="sidebar-foot">
+          <div class="foot-orbit"><span></span><span></span><span></span></div>
+          <p>Research, grounded<br />in real-world data.</p>
+          <a href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Read the full report <span>↗</span></a>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumbs"><span>Research</span><span class="crumb-slash">/</span><strong id="crumbCurrent">Overview</strong></div>
+          <div class="topbar-right"><span class="dataset-pill"><i></i> IEEE-CIS · REAL DATA</span><span class="avatar" title="Research workspace">S</span></div>
+        </header>
+
+        <section class="page active" id="overview">
+          <div class="hero-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>SEQUENTIAL FRAUD DETECTION</div>
+              <h1>Patterns emerge<br />over <em>time.</em></h1>
+              <p class="hero-copy">A closer look at what transaction history can—and cannot—tell us about fraud.</p>
+            </div>
+            <a class="report-button" href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer"><span>Explore the research</span><span class="button-arrow">↗</span></a>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card metric-featured"><div class="metric-top"><span>TEST TRANSACTIONS</span><span class="metric-glyph">↗</span></div><div class="metric-value">60,182</div><div class="metric-foot"><span class="metric-dot green"></span>Common evaluation cohort</div><div class="metric-watermark">01</div></article>
+            <article class="metric-card"><div class="metric-top"><span>FRAUD PREVALENCE</span><span class="metric-mini">COHORT</span></div><div class="metric-value">4.5<span class="metric-unit">%</span></div><div class="metric-foot">2,731 confirmed fraud rows</div></article>
+            <article class="metric-card"><div class="metric-top"><span>TOP ROC–AUC</span><span class="metric-mini">XGBOOST+</span></div><div class="metric-value">0.896</div><div class="metric-foot"><span class="metric-dot green"></span>History features included</div></article>
+            <article class="metric-card"><div class="metric-top"><span>HISTORY LIFT</span><span class="metric-mini">PR–AUC</span></div><div class="metric-value negative">−0.009</div><div class="metric-foot">History did not improve precision</div></article>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow small">THE EVALUATION</div><h2>Strong baselines. Honest answers.</h2></div><div class="cohort-note"><span class="cohort-icon">◷</span><span>Card-based split<br /><strong>Train → validation → test</strong></span></div></div>
+
+          <div class="content-grid">
+            <article class="panel performance-panel">
+              <div class="panel-heading"><div><h3>Model performance</h3><p>Test set · precision–recall AUC</p></div><div class="filter-group" role="group" aria-label="Filter models"><button class="filter-button active" data-filter="all">All</button><button class="filter-button" data-filter="tree">Trees</button><button class="filter-button" data-filter="sequence">Sequence</button></div></div>
+              <div class="chart-legend"><span><i class="legend-dot tree"></i>Gradient boosted</span><span><i class="legend-dot sequence"></i>Sequence models</span><span><i class="legend-dot baseline"></i>Baseline</span></div>
+              <div class="bar-chart" id="barChart" aria-label="Model precision-recall AUC comparison"></div>
+              <div class="chart-footer"><span>Higher is better</span><span>Random baseline <strong>0.045</strong></span></div>
+            </article>
+
+            <article class="panel insight-panel">
+              <div class="panel-heading insight-head"><div><div class="eyebrow small">THE TAKEAWAY</div><h3>History isn’t a shortcut.</h3></div><span class="spark-badge">✳</span></div>
+              <p class="insight-copy">On this dataset, richer transaction features helped. Adding card history did not.</p>
+              <div class="comparison-block"><div class="comparison-label"><span>NO HISTORY</span><strong>0.567</strong></div><div class="comparison-track"><span style="width:100%"></span></div><div class="comparison-label with-history"><span>WITH HISTORY</span><strong>0.558</strong></div><div class="comparison-track muted"><span style="width:98.4%"></span></div></div>
+              <div class="insight-note"><span class="note-mark">i</span><span>Difference is small, but the bootstrap interval excludes zero for PR-AUC. More details in the <a href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">full report ↗</a></span></div>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="panel leaderboard-panel" id="models-panel">
+              <div class="panel-heading"><div><h3>At a glance</h3><p>Same 60,182 test transactions</p></div><button class="text-button" data-goto="models">All results <span>→</span></button></div>
+              <div class="table-wrap"><table><thead><tr><th>MODEL</th><th>ROC–AUC</th><th>PR–AUC</th><th>TYPE</th></tr></thead><tbody>
+                <tr><td><span class="rank-pill best">01</span><strong>XGBoost+ · no history</strong></td><td>0.893</td><td><span class="pr-strong">0.567</span></td><td><span class="type-tag tree-tag">TREE</span></td></tr>
+                <tr><td><span class="rank-pill">02</span><strong>XGBoost+ · history</strong></td><td>0.896</td><td>0.558</td><td><span class="type-tag tree-tag">TREE</span></td></tr>
+                <tr><td><span class="rank-pill">03</span><strong>LSTM</strong></td><td>0.853</td><td>0.474</td><td><span class="type-tag seq-tag">SEQUENCE</span></td></tr>
+              </tbody></table></div>
+            </article>
+            <article class="panel split-panel">
+              <div class="panel-heading"><div><h3>Signal, in context</h3><p>Imbalanced classes make accuracy misleading.</p></div></div>
+              <div class="split-body"><div class="donut"><div class="donut-center"><strong>4.5%</strong><span>FRAUD</span></div></div><div class="split-legend"><div><i class="legend-dot fraud"></i><span>Confirmed fraud</span><strong>2,731</strong></div><div><i class="legend-dot normal"></i><span>Non-fraud</span><strong>57,451</strong></div><p>Precision–recall AUC is reported alongside ROC–AUC to reflect this class imbalance.</p></div></div>
+            </article>
+          </div>
+          <footer class="page-footer"><span>IEEE-CIS Fraud Detection · Real data evaluation</span><span>60,182 transactions · Split by derived card, in time order</span></footer>
+        </section>
+
+        <section class="page detail-page" id="models">
+          <div class="eyebrow"><span class="eyebrow-line"></span>BENCHMARK</div><h1>Every model,<br /><em>same ground.</em></h1><p class="hero-copy">Results across the same 60,182 test transactions, with precision–recall AUC foregrounded for the imbalanced cohort.</p>
+          <div class="panel full-results"><div class="panel-heading"><div><h3>Benchmark results</h3><p>IEEE-CIS · test split · real transaction data</p></div><span class="dataset-pill"><i></i>VALIDATION-CHOSEN THRESHOLDS</span></div><div class="table-wrap"><table><thead><tr><th>MODEL</th><th>ROC–AUC</th><th>PR–AUC</th><th>RECALL AT F1 THRESHOLD</th><th>FAMILY</th></tr></thead><tbody>
+            <tr><td><span class="rank-pill best">01</span><strong>XGBoost+ · no history</strong></td><td>0.893</td><td class="pr-strong">0.567</td><td>—</td><td><span class="type-tag tree-tag">BOOSTED TREE</span></td></tr>
+            <tr><td><span class="rank-pill">02</span><strong>XGBoost+ · with history</strong></td><td>0.896</td><td>0.558</td><td>0.50</td><td><span class="type-tag tree-tag">BOOSTED TREE</span></td></tr>
+            <tr><td><span class="rank-pill">03</span><strong>Blend · XGBoost+ + LSTM</strong></td><td>0.896</td><td>0.560</td><td>—</td><td><span class="type-tag blend-tag">BLEND</span></td></tr>
+            <tr><td><span class="rank-pill">04</span><strong>XGBoost · original</strong></td><td>0.884</td><td>0.538</td><td>—</td><td><span class="type-tag tree-tag">BOOSTED TREE</span></td></tr>
+            <tr><td><span class="rank-pill">05</span><strong>LSTM</strong></td><td>0.853</td><td>0.474</td><td>—</td><td><span class="type-tag seq-tag">SEQUENCE</span></td></tr>
+            <tr><td><span class="rank-pill">06</span><strong>Transformer</strong></td><td>0.850</td><td>0.471</td><td>—</td><td><span class="type-tag seq-tag">SEQUENCE</span></td></tr>
+            <tr><td><span class="rank-pill">07</span><strong>Logistic regression</strong></td><td>0.849</td><td>0.398</td><td>—</td><td><span class="type-tag base-tag">LINEAR</span></td></tr>
+          </tbody></table></div><div class="table-caption">Sequence models cover each card’s first 30 transactions; common-row comparisons are used here for a like-for-like test.</div></div>
+          <div class="content-grid detail-bottom"><article class="panel"><div class="eyebrow small">WHAT WORKED</div><h3>Better features beat more history.</h3><p class="body-copy">XGBoost+ improves over the original XGBoost by <strong>+0.020 PR-AUC</strong>. That gain comes from richer raw features, missing-value handling and tuning—not card-history features.</p></article><article class="panel"><div class="eyebrow small">WHAT DIDN’T</div><h3>Sequence models trail on this data.</h3><p class="body-copy">The LSTM is roughly <strong>0.04 ROC–AUC</strong> behind XGBoost+. A small blend with the LSTM adds essentially nothing to the boosted tree.</p></article></div>
+          <footer class="page-footer"><span>Read the <a href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">full results and caveats ↗</a></span><span>All metrics from the real IEEE-CIS run, code v5</span></footer>
+        </section>
+
+        <section class="page detail-page" id="fault">
+          <div class="eyebrow"><span class="eyebrow-line"></span>INTERPRETATION</div><h1>Not every anomaly<br />is <em>an attack.</em></h1><p class="hero-copy">The project explores separating malicious fraud from unusual but potentially benign transaction faults.</p>
+          <div class="fault-banner"><span class="spark-badge">✳</span><div><div class="eyebrow small">IMPORTANT CONTEXT</div><strong>“Fault” is a hypothesis, not a ground-truth label.</strong><p>The real IEEE-CIS dataset does not tell us which non-fraud anomalies are technical errors or legitimate unusual purchases.</p></div></div>
+          <div class="fault-grid"><article class="panel fault-stat"><div class="eyebrow small">FAULT QUADRANT</div><div class="metric-value">11,687</div><p>Rows flagged as anomalous, yet below the model’s fraud threshold.</p></article><article class="panel fault-stat"><div class="eyebrow small">EXTREME FEATURE VALUES</div><div class="metric-value">96.5<span class="metric-unit">%</span></div><p>Fault-quadrant rows have at least one feature beyond 5 standard deviations.</p></article><article class="panel fault-stat"><div class="eyebrow small">MANUAL SAMPLE</div><div class="metric-value">60</div><p>Rows reviewed with draft heuristics; none of these labels are ground truth.</p></article></div>
+          <article class="panel fault-explainer"><div class="eyebrow small">READING THE QUADRANT</div><h3>Outlier does not mean fraud.</h3><p class="body-copy">Two-thirds of Fault-quadrant rows have features beyond 10 standard deviations. In a stratified sample of 60, most extreme values came from anonymised V/D/C columns, and only one row looked unusual for its own card. The project cannot establish whether these cases are benign “faults” without labelled evidence.</p><a class="report-button compact" href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer"><span>Read the fault analysis</span><span class="button-arrow">↗</span></a></article>
+          <footer class="page-footer"><span>Labels require human confirmation</span><span>Exploratory framing · No ground truth for “fault”</span></footer>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
+
