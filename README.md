@@ -175,4 +175,4 @@ What this does and doesn't show:
 - [x] Bootstrap confidence intervals for the model differences (`scripts/bootstrap_differences.py`)
 - [x] Characterize the Fault quadrant over all its rows (`scripts/review_fault_quadrant.py`)
 - [x] Review the 60-row stratified Fault sample (`reports/samples/fault_review_sample.csv`): a rule-based draft reading is recorded (22 benign-looking / 6 suspicious / 32 unclear) -- heuristics over the available fields, not ground truth
-- [ ] A person confirms or overrides the draft labels (there is no ground truth for "fault" on real data)
+
