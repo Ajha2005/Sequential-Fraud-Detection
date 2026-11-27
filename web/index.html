@@ -14,11 +14,12 @@
   <body>
     <header class="masthead">
       <a class="wordmark" href="#top" aria-label="Sequential fraud detection home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>SEQUENTIAL<br />FRAUD DETECTION</span></a>
-      <nav class="top-nav" aria-label="Page sections"><a href="#findings">Findings</a><a href="#results">Model results</a><a href="#faults">Fault ≠ fraud</a></nav>
+      <nav class="top-nav" role="tablist" aria-label="Research sections"><button class="top-tab active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview</button><button class="top-tab" id="tab-results" role="tab" aria-selected="false" aria-controls="panel-results" data-tab="results">Model results</button><button class="top-tab" id="tab-faults" role="tab" aria-selected="false" aria-controls="panel-faults" data-tab="faults">Fault vs fraud</button></nav>
       <a class="report-link" href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Full research report <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="top">
+      <div class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
       <section class="hero section-shell">
         <div class="hero-copy">
           <p class="kicker"><span>IEEE-CIS</span><span class="kicker-dot">·</span><span>REAL DATA</span><span class="kicker-dot">·</span><span>60,182 TEST TRANSACTIONS</span></p>
@@ -56,6 +57,8 @@
         </div>
       </section>
 
+      </div>
+      <div class="tab-panel" id="panel-results" role="tabpanel" aria-labelledby="tab-results" data-panel="results" hidden>
       <section class="results-band" id="results">
         <div class="section-shell results-inner">
           <div class="results-head"><div><p class="section-index">02 — MODEL COMPARISON</p><h2>Same rows.<br /><em>Different signals.</em></h2></div><p class="results-context">Precision–recall AUC helps reveal how models behave when fraud is uncommon. Random baseline: <strong>0.045</strong>.</p></div>
@@ -66,10 +69,13 @@
         </div>
       </section>
 
+      </div>
+      <div class="tab-panel" id="panel-faults" role="tabpanel" aria-labelledby="tab-faults" data-panel="faults" hidden>
       <section class="fault-section section-shell" id="faults">
         <div class="fault-heading"><p class="section-index">03 — A NECESSARY CAVEAT</p><h2>Fault is a question<br />of <em>intent.</em></h2></div>
         <div class="fault-copy"><p class="fault-lead">Fraud is malicious. A fault might be a technical error, a mistyped detail, or a legitimate but unusual purchase. IEEE-CIS tells us which transactions are fraud; it does not label faults.</p><div class="fault-facts"><div><strong>11,687</strong><span>rows in the anomaly / low-fraud-score quadrant</span></div><div><strong>96.5%</strong><span>have a feature more than 5 standard deviations from the mean</span></div></div><p class="fault-note">A 60-row sample found extreme anonymised features more often than unusual behavior for the same card. Those patterns still do not establish benign intent. “Fault” remains exploratory until a person confirms or corrects the draft labels.</p><a class="text-arrow" href="https://github.com/Ajha2005/Sequential-Fraud-Detection/blob/main/reports/REPORT.md" target="_blank" rel="noreferrer">Read the fault analysis <span>↗</span></a></div>
       </section>
+      </div>
     </main>
 
     <footer class="footer"><div class="section-shell footer-inner"><span>SEQUENTIAL FRAUD DETECTION</span><span>IEEE-CIS · REAL DATA · CODE V5</span><a href="https://github.com/Ajha2005/Sequential-Fraud-Detection" target="_blank" rel="noreferrer">View project on GitHub ↗</a></div></footer>
