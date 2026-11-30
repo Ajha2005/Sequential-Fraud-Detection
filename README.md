@@ -6,8 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sequential-fraud-detection-web.vercel.app/">Live research site</a>
-  · <a href="reports/Sequential_Fault_Fraud_Detection_Project_Report_Final.docx">Final report (Word)</a>
+  <a href="https://sequential-fraud-detection-web.vercel.app/">Live research site</a>a>
   · <a href="reports/REPORT.md">Technical report (Markdown)</a>
 </p>
 
